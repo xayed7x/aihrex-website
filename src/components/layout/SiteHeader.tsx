@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/Button";
 import { Container } from "./Container";
+import { HeaderAction } from "./HeaderAction";
 import { HeaderBar } from "./HeaderBar";
 import { MobileMenu } from "./MobileMenu";
-import { mainNav, primaryAction } from "./navigation";
+import { mainNav } from "./navigation";
 
 export function SiteHeader(): ReactNode {
   return (
@@ -36,9 +36,7 @@ export function SiteHeader(): ReactNode {
         <div className="flex items-center gap-2">
           {/* Below `sm` this action lives inside the menu. */}
           <div className="hidden sm:block">
-            <Button href={primaryAction.href} variant="primary">
-              {primaryAction.label}
-            </Button>
+            <HeaderAction />
           </div>
           <MobileMenu />
         </div>

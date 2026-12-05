@@ -15,6 +15,31 @@ Add a new entry at the top for each work session. Copy the template below.
 -
 -->
 
+## 2026-12-05 (home page)
+
+**What was done**
+- Merged `feat/base-components` into `main`; built the Home page on `feat/home-page`.
+- Hero with a problem filter (front end only), six problem tiles, three doors,
+  trust placeholders, five stages and a closing band.
+- Header and menu button are outline on `/` (one brass button per page), brass
+  elsewhere. Add a path to `HeaderAction.tsx` when a page has its own.
+- "Start a matter" is now "Start a new matter" everywhere.
+- Hid the native search clear icon (off-palette) and added a "Clear" button.
+- Formatted Prompt 2 and 3 files with `npx prettier` (not a dependency).
+- Checked in Chrome at 360, 640, 768, 1024 and 1280px; Lighthouse accessibility
+  100 (mobile and desktop). Not checked: screen reader, real phones, other browsers.
+
+**Files changed**
+- `src/app/page.tsx`, `src/components/home/`, `src/lib/practiceAreas.ts`,
+  `src/components/layout/`, `src/app/globals.css`; formatting elsewhere in `src/`
+
+**Next steps**
+- Client to confirm: headline, problem phrases and search words, door wording,
+  urgent phone number, trust details and stage descriptions.
+- Existing-client and urgent doors point to `/contact` for now.
+- Home stays `noindex` until placeholders are replaced.
+- Practice area pages and the other linked pages still show 404.
+
 ## 2026-12-05 (base components)
 
 **What was done**

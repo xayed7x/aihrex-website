@@ -26,8 +26,7 @@ export function Heading<T extends ElementType = "h2">({
   className,
   ...props
 }: HeadingProps<T>): ReactNode {
-  const Component: ElementType =
-    as ?? (variant === "display" ? "h1" : variant);
+  const Component: ElementType = as ?? (variant === "display" ? "h1" : variant);
   return (
     <Component
       className={cn("font-serif text-balance", variants[variant], className)}

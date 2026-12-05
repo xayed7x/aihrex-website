@@ -37,7 +37,11 @@ const swatches = [
   { token: "paper", className: "bg-paper", use: "Cards and fields" },
   { token: "brass", className: "bg-brass", use: "Main action only" },
   { token: "brass-hover", className: "bg-brass-hover", use: "Action, hover" },
-  { token: "brass-active", className: "bg-brass-active", use: "Action, pressed" },
+  {
+    token: "brass-active",
+    className: "bg-brass-active",
+    use: "Action, pressed",
+  },
   { token: "stone-50", className: "bg-stone-50", use: "Quiet fill" },
   { token: "stone-100", className: "bg-stone-100", use: "Quiet fill, hover" },
   { token: "stone-200", className: "bg-stone-200", use: "Decorative hairline" },
@@ -201,9 +205,9 @@ export default function Styleguide(): ReactNode {
             ))}
           </ul>
           <p className="mt-8 max-w-reading">
-            Longer reading looks like this. You will always know where your matter
-            stands, what happens next, how long it is likely to take and what it
-            will cost before you decide anything.
+            Longer reading looks like this. You will always know where your
+            matter stands, what happens next, how long it is likely to take and
+            what it will cost before you decide anything.
           </p>
         </Block>
 

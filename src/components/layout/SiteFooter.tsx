@@ -48,7 +48,10 @@ export function SiteFooter(): ReactNode {
           </div>
 
           <LinkColumn title="Explore" links={mainNav} />
-          <LinkColumn title="Get started" links={[primaryAction, ...legalNav]} />
+          <LinkColumn
+            title="Get started"
+            links={[primaryAction, ...legalNav]}
+          />
 
           <div>
             <Text as="h2" variant="eyebrow">

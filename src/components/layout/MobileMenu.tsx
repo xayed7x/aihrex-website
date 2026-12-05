@@ -11,9 +11,9 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { Button } from "@/components/ui/Button";
 import { Container } from "./Container";
-import { mainNav, primaryAction } from "./navigation";
+import { HeaderAction } from "./HeaderAction";
+import { mainNav } from "./navigation";
 
 const iconButton =
   "inline-flex size-12 cursor-pointer items-center justify-center rounded-md transition-colors duration-fast hover:bg-hover-fill";
@@ -107,15 +107,7 @@ export function MobileMenu(): ReactNode {
               ))}
             </ul>
           </nav>
-          <Button
-            href={primaryAction.href}
-            onClick={closeMenu}
-            variant="primary"
-            size="lg"
-            className="my-8 w-full"
-          >
-            {primaryAction.label}
-          </Button>
+          <HeaderAction onClick={closeMenu} size="lg" className="my-8 w-full" />
         </Container>
       </dialog>
     </div>

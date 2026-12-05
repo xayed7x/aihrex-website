@@ -15,6 +15,6 @@ export const legalNav: NavLink[] = [
 ];
 
 export const primaryAction: NavLink = {
-  label: "Start a matter",
+  label: "Start a new matter",
   href: "/apply",
 };

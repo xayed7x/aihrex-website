@@ -1,0 +1,152 @@
+"use client";
+
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { Section } from "@/components/layout/Section";
+import { Button } from "@/components/ui/Button";
+import { primaryAction } from "@/components/layout/navigation";
+import { filterAreas, practiceAreas } from "@/lib/practiceAreas";
+import { SplitSection } from "./SplitSection";
+
+const areasId = "practice-areas";
+const areasHeadingId = `${areasId}-heading`;
+
+/**
+ * The hero and the problem tiles. They share one client component because
+ * typing in the hero filters the tiles below. `children` is the hero heading.
+ */
+export function ProblemFinder({
+  children,
+}: {
+  children: ReactNode;
+}): ReactNode {
+  const [query, setQuery] = useState("");
+  const inputId = useId();
+
+  const matches = filterAreas(query);
+  const filtering = matches !== practiceAreas;
+  const noMatch = matches.length === 0;
+  // Never leave the visitor with an empty list.
+  const shown = noMatch ? practiceAreas : matches;
+
+  // Enter takes the visitor to the results.
+  const showResults = (event: FormEvent<HTMLFormElement>): void => {
+    event.preventDefault();
+    document.getElementById(areasId)?.scrollIntoView();
+    document.getElementById(areasHeadingId)?.focus({ preventScroll: true });
+  };
+
+  // The button disappears with the text, so put focus back in the field.
+  const clearQuery = (): void => {
+    setQuery("");
+    document.getElementById(inputId)?.focus();
+  };
+
+  let status = "";
+  if (noMatch) status = "No exact match, so all areas are shown below.";
+  else if (filtering) {
+    status = `${matches.length} of ${practiceAreas.length} areas match.`;
+  }
+
+  return (
+    <>
+      <Section>
+        {children}
+
+        <div className="mt-12 grid lg:mt-16 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-8 lg:col-start-5">
+            <form role="search" onSubmit={showResults}>
+              <label htmlFor={inputId} className="font-medium">
+                What do you need help with?
+              </label>
+              <input
+                id={inputId}
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="For example, visa refused"
+                autoComplete="off"
+                enterKeyHint="search"
+                className="mt-2 block min-h-16 w-full border-b-2 border-control bg-transparent font-serif text-h3 placeholder:text-muted"
+              />
+            </form>
+
+            {/* Fixed height, so the button below does not jump while typing. */}
+            <div className="flex min-h-14 flex-wrap items-center gap-x-4 text-small">
+              <p role="status" className="text-muted">
+                {status}
+              </p>
+              {query && (
+                <button
+                  type="button"
+                  onClick={clearQuery}
+                  className="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center underline underline-offset-4"
+                >
+                  Clear
+                </button>
+              )}
+              {filtering && (
+                <a
+                  href={`#${areasHeadingId}`}
+                  className="inline-flex min-h-12 items-center underline underline-offset-4"
+                >
+                  See the areas
+                </a>
+              )}
+            </div>
+
+            <Button
+              href={primaryAction.href}
+              variant="primary"
+              size="lg"
+              className="mt-4 w-full sm:w-auto"
+            >
+              {primaryAction.label}
+            </Button>
+          </div>
+        </div>
+      </Section>
+
+      <SplitSection
+        id={areasId}
+        tone="paper"
+        title="Where can we help?"
+        intro="Choose the line that sounds most like you."
+      >
+        <ul className="grid gap-x-8 sm:grid-cols-2">
+          {shown.map((area) => (
+            <li key={area.slug} className="border-t border-hairline">
+              <Link
+                href={`/practice-areas/${area.slug}`}
+                className="group flex h-full items-start justify-between gap-4 py-8"
+              >
+                <span>
+                  <span className="block font-serif text-h3 text-balance underline-offset-4 group-hover:underline">
+                    {area.problem}
+                  </span>
+                  <span className="mt-2 block text-small text-muted">
+                    {area.name}
+                  </span>
+                </span>
+                <ChevronRight
+                  aria-hidden="true"
+                  className="mt-2 size-4 shrink-0 text-muted"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        {noMatch && (
+          <p className="border-t border-hairline pt-6">
+            Not sure which fits?{" "}
+            <Link href="/contact" className="underline underline-offset-4">
+              Contact us
+            </Link>{" "}
+            and we will point you in the right direction.
+          </p>
+        )}
+      </SplitSection>
+    </>
+  );
+}

@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from "react";
 import { cn } from "@/lib/cn";
 
 const hidden = ["opacity-0", "translate-y-4"];
