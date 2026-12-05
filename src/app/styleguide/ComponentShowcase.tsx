@@ -14,10 +14,13 @@ const headingVariants: HeadingVariant[] = ["display", "h1", "h2", "h3", "h4"];
 const textVariants: TextVariant[] = ["eyebrow", "body-lg", "body", "small"];
 const tones: SectionTone[] = ["ivory", "paper", "ink"];
 
-function ButtonStates(): ReactNode {
+// "inverse" is for ink surfaces only, so it is not shown on light.
+const inkButtonVariants: ButtonVariant[] = [...buttonVariants, "inverse"];
+
+function ButtonStates({ variants }: { variants: ButtonVariant[] }): ReactNode {
   return (
     <div className="space-y-8">
-      {buttonVariants.map((variant) => (
+      {variants.map((variant) => (
         <div key={variant}>
           <Text variant="eyebrow">{variant}</Text>
           <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -51,11 +54,11 @@ export function ComponentShowcase(): ReactNode {
         <Heading id="buttons">Buttons</Heading>
         <Text className="mt-4 mb-12 max-w-reading text-muted">
           Hover, press or tab to each button to see those states. Brass is for
-          the one main action on a page.
+          the one main action on a page. Inverse is for dark surfaces.
         </Text>
-        <ButtonStates />
+        <ButtonStates variants={buttonVariants} />
         <div data-surface="ink" className="mt-12 rounded-lg p-6 md:p-12">
-          <ButtonStates />
+          <ButtonStates variants={inkButtonVariants} />
         </div>
       </Section>
 

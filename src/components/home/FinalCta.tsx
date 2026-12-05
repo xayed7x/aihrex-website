@@ -6,10 +6,7 @@ import { Heading } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Text } from "@/components/ui/Text";
 
-/**
- * Closing invitation. Brass repeats the hero's action here: the hero is far off
- * screen and the header is outline on this page, so only one shows at a time.
- */
+/** Closing invitation. Brass stays in the hero, so this button is ivory. */
 export function FinalCta(): ReactNode {
   return (
     <Section
@@ -24,13 +21,13 @@ export function FinalCta(): ReactNode {
             Tell us what has happened
           </Heading>
           <Text variant="body-lg" className="mt-4 max-w-reading text-muted">
-            You do not need to know the legal words. Start in your own words.
+            You do not need legal language. Start in your own words.
           </Text>
         </div>
         <div className="lg:col-span-4 lg:justify-self-end">
           <Button
             href={primaryAction.href}
-            variant="primary"
+            variant="inverse"
             size="lg"
             className="w-full sm:w-auto"
           >

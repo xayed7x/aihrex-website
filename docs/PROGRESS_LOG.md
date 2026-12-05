@@ -15,6 +15,22 @@ Add a new entry at the top for each work session. Copy the template below.
 -
 -->
 
+## 2026-12-05 (final home fixes)
+
+**What was done**
+- Added an `inverse` Button variant (ivory fill, ink label) for ink surfaces,
+  shown on `/styleguide`. The closing band uses it, so Home has one brass button
+  again (this replaces the exception noted in the polish entry).
+- Door cards are equal height from `lg` only. New closing band copy.
+- Lighthouse accessibility 100 on mobile and desktop. Merged into `main`.
+
+**Files changed**
+- `src/components/ui/Button.tsx`, `src/components/home/`,
+  `src/app/styleguide/ComponentShowcase.tsx`
+
+**Next steps**
+- Client review of the Home page, then the practice area template.
+
 ## 2026-12-05 (home page polish)
 
 **What was done**

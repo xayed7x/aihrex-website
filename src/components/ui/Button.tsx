@@ -3,8 +3,11 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** "primary" is brass: use it once per page, for the one main action. */
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+/**
+ * "primary" is brass: use it once per page, for the one main action.
+ * "inverse" is a filled ivory button for ink surfaces only.
+ */
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse";
 export type ButtonSize = "md" | "lg";
 
 type CommonProps = {
@@ -33,6 +36,7 @@ const variants: Record<ButtonVariant, string> = {
   primary: "border-transparent bg-cta text-cta-label",
   secondary: "border-current",
   ghost: "border-transparent underline underline-offset-4",
+  inverse: "border-transparent bg-ivory text-ink",
 };
 
 // Hover and pressed styles are only added when the button can be used.
@@ -40,6 +44,7 @@ const interactive: Record<ButtonVariant, string> = {
   primary: "hover:bg-cta-hover active:bg-cta-active",
   secondary: "hover:bg-hover-fill active:bg-hover-fill",
   ghost: "hover:bg-hover-fill hover:no-underline active:bg-hover-fill",
+  inverse: "hover:bg-stone-100 active:bg-stone-200",
 };
 
 const sizes: Record<ButtonSize, string> = {
