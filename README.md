@@ -7,6 +7,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. For now it shows a preview of the design tokens.
+Open http://localhost:3000. The design tokens and components are previewed at
+http://localhost:3000/styleguide.
 
 Project context is in `docs/PROJECT_BRIEF.md`; working rules are in `CLAUDE.md`.

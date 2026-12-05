@@ -15,6 +15,30 @@ Add a new entry at the top for each work session. Copy the template below.
 -
 -->
 
+## 2026-12-05 (base components)
+
+**What was done**
+- Built Button, Heading, Text, Card and Reveal (`src/components/ui`), and
+  Container, Section, SiteHeader with mobile menu and SiteFooter
+  (`src/components/layout`). Header and footer are in the root layout.
+- Moved the token preview to `/styleguide` and added every component to it.
+  `/` is a placeholder until the Home page is built.
+- Added tokens only (no values changed): `hover-fill` role, spinner animation,
+  `data-surface="light"`. Added `lucide-react`.
+- Below 640px "Start a matter" sits inside the mobile menu.
+- Checked in Edge at 360, 640, 1024 and 1280px, including menu by keyboard.
+  Not checked: a screen reader, real phones, other browsers.
+
+**Files changed**
+- `src/components/`, `src/lib/cn.ts`, `src/app/{layout.tsx,page.tsx,globals.css}`,
+  `src/app/styleguide/`, `package.json`, `README.md`
+
+**Next steps**
+- Prompt 3: Home page.
+- Nav and footer links (`/practice-areas`, `/how-it-works`, `/fees`, `/about`,
+  `/contact`, `/apply`, `/privacy`, `/terms`) show 404 until those pages exist.
+- Client to supply logo, contact details and legal notices.
+
 ## 2026-12-05
 
 **What was done**

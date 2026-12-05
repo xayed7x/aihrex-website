@@ -38,6 +38,7 @@
   --color-cta-hover: var(--color-brass-hover);
   --color-cta-active: var(--color-brass-active);
   --color-cta-label: var(--color-ink);
+  --color-hover-fill: var(--color-stone-100); /* quiet hover on controls */
 
   /* ---------- Type: fluid from 360px to 1280px viewports ---------- */
   --text-*: initial;
@@ -114,6 +115,13 @@
   --default-transition-duration: var(--transition-duration-base);
   --default-transition-timing-function: var(--ease-calm);
   --animate-*: initial;
+  --animate-spin: spin 1s linear infinite; /* loading indicator only */
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 /* `inline` because the font variables are set by next/font on <html>. */
@@ -128,13 +136,33 @@
     color-scheme: light;
   }
 
+  /* Light surfaces nested inside a dark one: restore the light roles. */
+  [data-surface="light"] {
+    --color-muted: var(--color-stone-600);
+    --color-hairline: var(--color-stone-200);
+    --color-focus: var(--color-ink);
+    --color-hover-fill: var(--color-stone-100);
+    color: var(--color-ink);
+  }
+
   /* Dark surfaces: add data-surface="ink" to flip text, muted and focus. */
   [data-surface="ink"] {
     --color-muted: var(--color-stone-300);
     --color-hairline: var(--color-stone-700);
     --color-focus: var(--color-ivory);
+    --color-hover-fill: var(--color-stone-700);
     background-color: var(--color-ink);
     color: var(--color-ivory);
+  }
+
+  /* Keep anchors and focused fields clear of the sticky header. */
+  html {
+    scroll-padding-top: calc(var(--spacing) * 24);
+  }
+
+  /* The page behind an open dialog does not scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
