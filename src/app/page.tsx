@@ -17,23 +17,25 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// TODO: client to confirm the firm's facts, then set to true.
+const showFirmDetails: boolean = false;
+
 export default function Home(): ReactNode {
   return (
     <>
       <ProblemFinder>
-        <div className="max-w-content">
-          {/* TODO: client to confirm the headline and supporting line */}
-          <Heading variant="display" className="lg:w-3/4">
-            Legal help, with the next step always clear
-          </Heading>
-          <Text variant="body-lg" className="mt-6 max-w-reading text-muted">
-            For people and companies, in Australia and abroad.
-          </Text>
-        </div>
+        {/* TODO: client to confirm the headline and supporting line */}
+        <Heading id="hero-heading" variant="display">
+          Legal help, with the next step always clear
+        </Heading>
+        <Text variant="body-lg" className="mt-6 max-w-reading text-muted">
+          For people and companies, in Australia and abroad.
+        </Text>
       </ProblemFinder>
       <ThreeDoors />
-      <TrustSignals />
-      <HowItWorks />
+      {showFirmDetails && <TrustSignals />}
+      {/* Tones alternate, so this depends on the section above. */}
+      <HowItWorks tone={showFirmDetails ? "ivory" : "paper"} />
       <FinalCta />
     </>
   );

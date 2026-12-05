@@ -15,6 +15,25 @@ Add a new entry at the top for each work session. Copy the template below.
 -
 -->
 
+## 2026-12-05 (home page polish)
+
+**What was done**
+- Hero is two columns from `lg` (headline left, search and button right), with
+  tighter spacing and a hairline line about practice areas and reach.
+- "About the firm" is hidden by `showFirmDetails` in `src/app/page.tsx`; "How it
+  works" switches tone so backgrounds still alternate.
+- Closing band button is now brass (exception allowed in the task brief to one brass button:
+  same action, and only one is on screen at a time).
+- Door cards are equal height at all widths. Copy: "Start in your own words."
+- No token or base component changes.
+
+**Files changed**
+- `src/app/page.tsx`, `src/components/home/`
+
+**Next steps**
+- Client to confirm "Six practice areas · Australia and international" and the
+  firm facts before showing "About the firm".
+
 ## 2026-12-05 (home page)
 
 **What was done**

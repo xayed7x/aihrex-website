@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { SectionTone } from "@/components/layout/Section";
 import { Heading } from "@/components/ui/Heading";
 import { Text } from "@/components/ui/Text";
 import { SplitSection } from "./SplitSection";
@@ -29,10 +30,11 @@ const stages: Stage[] = [
   },
 ];
 
-export function HowItWorks(): ReactNode {
+export function HowItWorks({ tone }: { tone?: SectionTone }): ReactNode {
   return (
     <SplitSection
       id="how-it-works"
+      tone={tone}
       title="How it works"
       intro="Five stages, so you always know where you are and what comes next."
     >

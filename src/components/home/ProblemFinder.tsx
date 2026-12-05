@@ -3,7 +3,7 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
-import { Section } from "@/components/layout/Section";
+import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { primaryAction } from "@/components/layout/navigation";
 import { filterAreas, practiceAreas } from "@/lib/practiceAreas";
@@ -51,62 +51,72 @@ export function ProblemFinder({
 
   return (
     <>
-      <Section>
-        {children}
+      {/* Its own padding: the hero sits tighter than the sections below. */}
+      <section aria-labelledby="hero-heading">
+        <Container className="pt-12 md:pt-16 lg:pt-24">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <div className="lg:col-span-7">{children}</div>
 
-        <div className="mt-12 grid lg:mt-16 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-8 lg:col-start-5">
-            <form role="search" onSubmit={showResults}>
-              <label htmlFor={inputId} className="font-medium">
-                What do you need help with?
-              </label>
-              <input
-                id={inputId}
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="For example, visa refused"
-                autoComplete="off"
-                enterKeyHint="search"
-                className="mt-2 block min-h-16 w-full border-b-2 border-control bg-transparent font-serif text-h3 placeholder:text-muted"
-              />
-            </form>
+            <div className="lg:col-span-5">
+              <form role="search" onSubmit={showResults}>
+                <label htmlFor={inputId} className="font-medium">
+                  What do you need help with?
+                </label>
+                <div className="mt-2 flex items-center gap-2 border-b-2 border-control">
+                  <input
+                    id={inputId}
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="For example, visa refused"
+                    autoComplete="off"
+                    enterKeyHint="search"
+                    className="min-h-16 w-full min-w-0 bg-transparent font-serif text-h3 placeholder:text-muted"
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      onClick={clearQuery}
+                      className="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center text-small underline underline-offset-4"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+              </form>
 
-            {/* Fixed height, so the button below does not jump while typing. */}
-            <div className="flex min-h-14 flex-wrap items-center gap-x-4 text-small">
-              <p role="status" className="text-muted">
-                {status}
-              </p>
-              {query && (
-                <button
-                  type="button"
-                  onClick={clearQuery}
-                  className="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center underline underline-offset-4"
-                >
-                  Clear
-                </button>
-              )}
-              {filtering && (
-                <a
-                  href={`#${areasHeadingId}`}
-                  className="inline-flex min-h-12 items-center underline underline-offset-4"
-                >
-                  See the areas
-                </a>
-              )}
+              <Button
+                href={primaryAction.href}
+                variant="primary"
+                size="lg"
+                className="mt-4 w-full"
+              >
+                {primaryAction.label}
+              </Button>
+
+              {/* Fixed height, so the page does not jump while typing. */}
+              <div className="flex min-h-12 flex-wrap items-center gap-x-4 text-small">
+                <p role="status" className="text-muted">
+                  {status}
+                </p>
+                {filtering && (
+                  <a
+                    href={`#${areasHeadingId}`}
+                    className="inline-flex min-h-12 items-center underline underline-offset-4"
+                  >
+                    See the areas
+                  </a>
+                )}
+              </div>
             </div>
-
-            <Button
-              href={primaryAction.href}
-              variant="primary"
-              size="lg"
-              className="mt-4 w-full sm:w-auto"
-            >
-              {primaryAction.label}
-            </Button>
           </div>
-        </div>
-      </Section>
+
+          {/* TODO: client to confirm the areas count and international reach */}
+          <p className="mt-8 border-t border-hairline py-6 text-small text-muted lg:mt-12">
+            Six practice areas · Australia and international
+          </p>
+        </Container>
+      </section>
 
       <SplitSection
         id={areasId}

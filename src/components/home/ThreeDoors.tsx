@@ -42,7 +42,7 @@ export function ThreeDoors(): ReactNode {
     <Section aria-labelledby="doors-heading">
       <Reveal>
         <Heading id="doors-heading">How can we help today?</Heading>
-        <ul className="mt-12 grid gap-4 lg:grid-cols-3 lg:gap-8">
+        <ul className="mt-12 grid auto-rows-fr gap-4 lg:grid-cols-3 lg:gap-8">
           {doors.map((door) => (
             <li key={door.title}>
               <Card className="flex h-full flex-col items-start">
