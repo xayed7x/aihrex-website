@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/*
+ * AIH Rex Legal design tokens: the only place raw colours, sizes and timings live.
+ * Draft until the client approves the design direction.
+ *
+ * Tailwind's default colour, font, text, radius, shadow and easing scales are
+ * reset below, so only the tokens defined here produce utility classes.
+ */
+@theme static {
+  /* ---------- Colour: palette ---------- */
+  --color-*: initial;
+
+  --color-ink: #0e1a2b; /* primary text, dark surfaces */
+  --color-ivory: #f7f4ee; /* page background */
+  --color-paper: #ffffff; /* cards, form fields */
+
+  --color-stone-50: #f0ece4;
+  --color-stone-100: #e9e4da;
+  --color-stone-200: #e0dad0;
+  --color-stone-300: #c9c2b6;
+  --color-stone-400: #a8a196;
+  --color-stone-500: #8a8378;
+  --color-stone-600: #6b655b;
+  --color-stone-700: #4f4a42;
+
+  /* Brass is for the main call to action only. Its label is always ink. */
+  --color-brass: #a8864a;
+  --color-brass-hover: #b8975c;
+  --color-brass-active: #9f7e45;
+
+  /* ---------- Colour: roles (prefer these in components) ---------- */
+  --color-muted: var(--color-stone-600); /* secondary text on light */
+  --color-hairline: var(--color-stone-200); /* decorative dividers only */
+  --color-control: var(--color-stone-500); /* form field borders (3:1) */
+  --color-focus: var(--color-ink);
+  --color-cta: var(--color-brass);
+  --color-cta-hover: var(--color-brass-hover);
+  --color-cta-active: var(--color-brass-active);
+  --color-cta-label: var(--color-ink);
+
+  /* ---------- Type: fluid from 360px to 1280px viewports ---------- */
+  --text-*: initial;
+
+  --text-display: clamp(2.75rem, 2.065rem + 3.043vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.022em;
+  --text-display--font-weight: 400;
+
+  --text-h1: clamp(2.25rem, 1.859rem + 1.739vw, 3.25rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.018em;
+  --text-h1--font-weight: 400;
+
+  --text-h2: clamp(1.875rem, 1.63rem + 1.087vw, 2.5rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.014em;
+  --text-h2--font-weight: 400;
+
+  --text-h3: clamp(1.5rem, 1.402rem + 0.435vw, 1.75rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 500;
+
+  --text-h4: clamp(1.25rem, 1.201rem + 0.217vw, 1.375rem);
+  --text-h4--line-height: 1.35;
+  --text-h4--letter-spacing: -0.006em;
+  --text-h4--font-weight: 500;
+
+  --text-body-lg: clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem);
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: clamp(1rem, 0.976rem + 0.109vw, 1.0625rem);
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  /* ---------- Spacing and layout ---------- */
+  /*
+   * 4px base unit. Use even steps (2, 4, 6, 8, 12, 16, 24) to stay on the
+   * 8px grid; step 1 (4px) is the only half-step.
+   */
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1.5rem, 0.913rem + 2.609vw, 3rem);
+  --spacing-section: clamp(4rem, 2.435rem + 6.957vw, 8rem);
+
+  --container-*: initial;
+  --container-content: 75rem; /* max page width */
+  --container-reading: 40rem; /* comfortable line length */
+
+  /* ---------- Radius ---------- */
+  --radius-*: initial;
+  --radius-sm: 0.125rem; /* inputs, tags */
+  --radius-md: 0.25rem; /* buttons, cards */
+  --radius-lg: 0.5rem; /* large surfaces, dialogs */
+
+  /* ---------- Shadow: two levels, tinted with ink ---------- */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --shadow-raised:
+    0 1px 2px rgb(14 26 43 / 0.05), 0 2px 8px rgb(14 26 43 / 0.04);
+  --shadow-overlay:
+    0 8px 24px rgb(14 26 43 / 0.08), 0 24px 64px rgb(14 26 43 / 0.08);
+
+  /* ---------- Motion ---------- */
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 300ms;
+  --transition-duration-slow: 700ms;
+  --ease-*: initial;
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --default-transition-duration: var(--transition-duration-base);
+  --default-transition-timing-function: var(--ease-calm);
+  --animate-*: initial;
+}
+
+/* `inline` because the font variables are set by next/font on <html>. */
+@theme inline {
+  --font-*: initial;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  /* Dark surfaces: add data-surface="ink" to flip text, muted and focus. */
+  [data-surface="ink"] {
+    --color-muted: var(--color-stone-300);
+    --color-hairline: var(--color-stone-700);
+    --color-focus: var(--color-ivory);
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+    font-weight: var(--text-h1--font-weight);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+    font-weight: var(--text-h2--font-weight);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    font-weight: var(--text-h3--font-weight);
+  }
+
+  h4 {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+    font-weight: var(--text-h4--font-weight);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
