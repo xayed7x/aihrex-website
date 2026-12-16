@@ -1,6 +1,5 @@
 export type NavLink = { label: string; href: string };
 
-// Placeholder routes: these pages are not built yet.
 export const mainNav: NavLink[] = [
   { label: "Practices", href: "/practices" },
   { label: "How it works", href: "/how-it-works" },

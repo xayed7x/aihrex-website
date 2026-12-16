@@ -15,6 +15,27 @@ Add a new entry at the top for each work session. Copy the template below.
 -
 -->
 
+## 2026-12-16 (remaining pages)
+
+**What was done**
+- Built `/how-it-works`, `/fees`, `/apply`, `/privacy` and `/terms` with placeholder
+  content (all `noindex`). Every header and footer link now has a page.
+- `/apply` reuses `EnquiryForm` and is not connected. The multi-step intake from
+  the brief is still to do.
+- Unknown `/practices/<slug>` now returns a real 404, via `src/proxy.ts`.
+- Added the placeholder AI images, including the four portraits.
+- Checked in Chrome at 360 and 1280px: all header, menu and footer links, no
+  console errors. Not checked: screen reader, real phones, other browsers.
+
+**Files changed**
+- `src/app/{how-it-works,fees,apply,privacy,terms}/`, `src/components/page/`,
+  `src/content/`, `src/proxy.ts`, `navigation.ts` (stale comment), `public/images/`
+
+**Next steps**
+- Client to supply copy, fees, privacy policy and terms.
+- Align the step names on Home and `/how-it-works`.
+- Replace the AI portraits with real team photos before launch.
+
 ## 2026-12-16 (about and contact)
 
 **What was done**
