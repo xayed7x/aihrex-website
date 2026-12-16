@@ -15,6 +15,10 @@ Add a new entry at the top for each work session. Copy the template below.
 -
 -->
 
+## 2026-12-16 (GitHub backup)
+
+- Repo backed up to public GitHub: `xayed7x/aihrex-website`, all branches, over SSH (`github.com-personal`).
+
 ## 2026-12-16 (practices)
 
 **What was done**
