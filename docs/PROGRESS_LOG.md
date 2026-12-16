@@ -15,6 +15,25 @@ Add a new entry at the top for each work session. Copy the template below.
 -
 -->
 
+## 2026-12-16 (about and contact)
+
+**What was done**
+- Built `/about` and `/contact` with placeholder content (both `noindex`).
+- Enquiry form validates in the browser only and shows "Form not connected yet".
+  Nothing is sent or saved; the server action is a TODO.
+- On `/contact`, the existing-client and urgent doors jump to the form and the
+  office details.
+- Checked in Chrome at 360 and 1280px, including the form by keyboard. Not
+  checked: screen reader, real phones, other browsers.
+
+**Files changed**
+- `src/app/{about,contact}/`, `src/components/{contact,media}/`,
+  `src/content/{about,contact}.ts`, `docs/IMAGE_PROMPTS.md`
+
+**Next steps**
+- Client to supply copy, team photos, office details, hours and consent wording,
+  and confirm where enquiries should go.
+
 ## 2026-12-16 (GitHub backup)
 
 - Repo backed up to public GitHub: `xayed7x/aihrex-website`, all branches, over SSH (`github.com-personal`).

@@ -1,6 +1,6 @@
-# Practice page images
+# Page images
 
-One image per practice area, for `/practices` and `/practices/<slug>`.
+Images for the practice pages, `/about` and `/contact`.
 
 - Save each file under `public/` at the path shown, for example
   `public/images/practices/family.jpg`, then rebuild. Until a file exists the
@@ -58,3 +58,29 @@ navy / ivory / muted brass palette, no identifiable real people, no text, 3:2.
 > windows at dusk, warm ivory sky fading to deep ink navy water, thin brass
 > window frames, generous negative space. No people, no landmarks or
 > identifiable skyline, no ship names, text or logos. 3:2 landscape.
+
+## `/images/about/office.jpg`
+
+Hero on `/about`. A real photo of the firm's office is better if one exists.
+
+> Editorial interior photograph of a quiet professional office with a long dark
+> timber table, ivory walls, a shelf of unmarked books and a small brass lamp,
+> warm light from tall windows. Palette of deep ink navy, warm ivory and muted
+> brass. No people, no artwork, no text, letters or logos. 3:2 landscape.
+
+## `/images/contact/office.jpg`
+
+Beside the office details on `/contact`. It must not suggest a particular
+address, so replace it with a real photo once the office is confirmed.
+
+> Editorial architectural photograph of a plain ink-navy timber door with a
+> brass handle set in a pale stone wall, warm late-afternoon light, soft shadow.
+> Palette of deep ink navy, warm ivory and muted brass. No people, no
+> identifiable real building, no street numbers, signs, text or logos. 3:2
+> landscape.
+
+## `/images/about/people/person-1.jpg` to `person-4.jpg`
+
+**Real photos only, supplied by the firm. No prompt on purpose:** an AI-made
+face in "Our people" would present someone who does not exist as a member of
+the firm. 3:2 landscape, with each person's consent to publish.
