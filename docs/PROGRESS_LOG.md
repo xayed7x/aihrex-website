@@ -15,6 +15,10 @@ Add a new entry at the top for each work session. Copy the template below.
 -
 -->
 
+## 2026-12-16 (step names)
+
+- `/how-it-works` now uses the brief’s five stage names, matching Home.
+
 ## 2026-12-16 (remaining pages)
 
 **What was done**
@@ -33,7 +37,6 @@ Add a new entry at the top for each work session. Copy the template below.
 
 **Next steps**
 - Client to supply copy, fees, privacy policy and terms.
-- Align the step names on Home and `/how-it-works`.
 - Replace the AI portraits with real team photos before launch.
 
 ## 2026-12-16 (about and contact)

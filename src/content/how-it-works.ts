@@ -22,24 +22,24 @@ export const howItWorks: HowItWorksContent = {
     title: "The five steps",
     items: [
       {
-        name: "Enquiry",
+        name: "Application",
         body: "Placeholder: how to get in touch, what to tell the firm, and when to expect a reply.",
-      },
-      {
-        name: "First consultation",
-        body: "Placeholder: who you will speak to, what will be discussed and what to bring.",
       },
       {
         name: "Engagement",
         body: "Placeholder: the checks the firm makes before it can act, and the agreement you review.",
       },
       {
-        name: "Updates",
-        body: "Placeholder: how and how often the firm will keep you informed while it works on your matter.",
+        name: "Matter management",
+        body: "Placeholder: how the firm works on your matter, and how and how often it will keep you informed.",
       },
       {
-        name: "Resolution",
-        body: "Placeholder: how the outcome, your final documents and the final account are handled.",
+        name: "Final consultation",
+        body: "Placeholder: how the firm goes through the outcome and your final documents with you.",
+      },
+      {
+        name: "Completion",
+        body: "Placeholder: how you receive your documents and final account, and how the matter is closed.",
       },
     ],
   },
