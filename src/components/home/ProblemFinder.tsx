@@ -128,7 +128,7 @@ export function ProblemFinder({
           {shown.map((area) => (
             <li key={area.slug} className="border-t border-hairline">
               <Link
-                href={`/practice-areas/${area.slug}`}
+                href={`/practices/${area.slug}`}
                 className="group flex h-full items-start justify-between gap-4 py-8"
               >
                 <span>

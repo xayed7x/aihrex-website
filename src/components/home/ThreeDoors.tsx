@@ -15,7 +15,7 @@ type Door = {
 };
 
 // TODO: client to confirm the wording and where each door leads.
-const doors: Door[] = [
+export const doors: Door[] = [
   {
     title: "Start a new matter",
     body: "Tell us what has happened. We will explain what comes next.",

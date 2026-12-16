@@ -15,6 +15,27 @@ Add a new entry at the top for each work session. Copy the template below.
 -
 -->
 
+## 2026-12-16 (practices)
+
+**What was done**
+- Built `/practices` and the `/practices/[slug]` template for the six areas, with
+  placeholder content in `src/content/practices.ts` (all `noindex`).
+- Nav and Home tiles point to `/practices`; `/practice-areas/:slug` redirects
+  permanently. Brass stays in the header on these pages.
+- Images show a neutral block until the file exists (checked at build time).
+- Checked in Chrome at 360 and 1280px. Unknown slugs show the not-found page but
+  return status 200 (streaming with Cache Components). Not checked: screen
+  reader, real phones, other browsers.
+
+**Files changed**
+- `src/app/practices/`, `src/components/practices/`, `src/content/practices.ts`,
+  `next.config.ts`, `docs/IMAGE_PROMPTS.md`; one-line edits in
+  `ProblemFinder.tsx`, `ThreeDoors.tsx`, `navigation.ts`
+
+**Next steps**
+- Client to supply or approve practice text, grouping and images
+  (`docs/IMAGE_PROMPTS.md`).
+
 ## 2026-12-05 (final home fixes)
 
 **What was done**

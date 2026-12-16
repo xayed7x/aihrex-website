@@ -2,7 +2,7 @@ export type NavLink = { label: string; href: string };
 
 // Placeholder routes: these pages are not built yet.
 export const mainNav: NavLink[] = [
-  { label: "Practice areas", href: "/practice-areas" },
+  { label: "Practices", href: "/practices" },
   { label: "How it works", href: "/how-it-works" },
   { label: "Fees", href: "/fees" },
   { label: "About", href: "/about" },
